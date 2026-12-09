@@ -21,3 +21,12 @@ L ArgoCD 자동 감지 (자체 스케줄에 의해)
 L EKS Audo Mode 동기화 진행 (상태의 불일치 맞추는 과정)
 L Pod 업데이트 순차 교체 진행
 ```
+
+# 쿠버네티스 구성
+- 변화된점
+- 기능별로 yaml 구성 -> kustomizaion.yaml으로 전체 리소스 등록
+- /k8s/overlay/dev/kustomizaion.yaml
+    - argo cd가 `원격 저장소`에서 변화됨을 감지하는 모니터링 대상임
+        - CI에서 PUSH/PR 완료되면 cd 원격 저장소의 kustomizaion.yaml 엑세스하여
+        - 이미지의 태그값을 갱신 -> Argo CD 감지 -> 배포 진행 -> Pod 순차 교체
+    - 저장소의 이미지의 태그값 관찰함
