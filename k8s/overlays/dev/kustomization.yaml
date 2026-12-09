@@ -14,8 +14,8 @@ commonLabels:
 # CI가 갱신하는 이미지 주소 및 태그. 실제 ECR/태그와 일치해야 한다.
 images:
 - name: WAS_IMAGE
-  newName: 827913617635.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-15-devops-tf-eks-auto-dev/was
+  newName: 827913617635.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-15-eks-auto-dev-ct/was
   newTag: 34c23dd571dd
 - name: WEB_IMAGE
-  newName: 827913617635.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-15-devops-tf-eks-auto-dev/web
+  newName: 827913617635.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-15-eks-auto-dev-ct/web
   newTag: 34c23dd571dd
