@@ -15,7 +15,7 @@ commonLabels:
 images:
 - name: WAS_IMAGE
   newName: 827913617635.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-15-eks-auto-dev-ct/was
-  newTag: 2030f175f0c4
+  newTag: da09cafc00c1
 - name: WEB_IMAGE
   newName: 827913617635.dkr.ecr.ap-northeast-2.amazonaws.com/ai-cp2-15-eks-auto-dev-ct/web
-  newTag: 2030f175f0c4
+  newTag: da09cafc00c1
