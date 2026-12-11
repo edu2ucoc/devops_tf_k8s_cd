@@ -30,3 +30,38 @@ L Pod 업데이트 순차 교체 진행
         - CI에서 PUSH/PR 완료되면 cd 원격 저장소의 kustomizaion.yaml 엑세스하여
         - 이미지의 태그값을 갱신 -> Argo CD 감지 -> 배포 진행 -> Pod 순차 교체
     - 저장소의 이미지의 태그값 관찰함
+
+# 모니터링 대시보드 설정
+- 1. 모니터링 Application 산규 등록
+   ```
+   # cmd
+   scripts\setup-monitoring.bat edu2ucoc devops_tf_k8s_cd main
+
+   # macOS / Linux / Git Bash
+   ./scripts/setup-monitoring.sh edu2ucoc devops_tf_k8s_cd main
+   ---
+    Warning: metadata.finalizers: "resources-finalizer.argocd.argoproj.io": prefer a domain-qualified finalizer name including a path (/) to avoid accidental conflicts with other finalizer writers
+    application.argoproj.io/ai-cp2-15-monitoring created
+    [OK] Argo CD monitoring Application 등록 완료
+        생성 파일: C:\Users\Dell 3571\Desktop\workspaces\devops_tf_k8s_cd\scripts\..\argocd\monitoring-application.generated.yaml
+        확인 명령: kubectl get application -n argocd ai-cp2-15-monitoring
+   ```
+    - 결과 확인
+    ```
+    kubectl get applications -n argocd
+    ---
+    NAME                   SYNC STATUS   HEALTH STATUS
+    ai-cp2-15              Synced        Degraded
+    ai-cp2-15-monitoring   Unknown       Healthy         <- 확인
+    ```
+
+- 2. Argo CD를 이용한 Prometheus 및 Grafana 설치 
+    - Argo CD 오픈(이미 되어 있으면 생략)
+    ```
+    scripts\open-argocd.bat
+
+    ./scripts/open-argocd.sh
+    ```
+    - 브라우저 화면 > ai-cp2-15-monitoring Application을 선택 선택
+    - 모니터링 설치 (Sync)
+        - `SYNC` 클릭 > 
